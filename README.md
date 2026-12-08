@@ -11,7 +11,7 @@ Explore my engineering background, featured projects, and technical writing:
 - **Writing:** Technical articles and notes.
 
 ## Tech Stack
-- **Frontend / Interactive:** *(add your stack, e.g., HTML/CSS/JS, React, Phaser/Kaplay)*
+- **Frontend / Interactive:** HTML, CSS, vanilla JavaScript, and SVG for the interactive retrieval graph.
 - **Hosting:** GitHub Pages
 
 ## Running Locally
