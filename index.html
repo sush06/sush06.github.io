@@ -1,38 +1,47 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sushma Ganapuram — AI Engineer</title><link rel="stylesheet" href="portfolio.css"></head><body><nav class="realm-nav" aria-label="Main navigation">
-  <a class="realm-brand" href="#map"><span aria-hidden="true">✦</span> Sushma Ganapuram <span class="nav-role">AI Engineer</span></a>
+  <a class="realm-brand" href="#map">Sushma Ganapuram <span class="nav-role">AI Engineer</span></a>
   <div>
-    <button type="button" id="resume-mode" aria-pressed="false">Resume mode</button>
-    <a href="Sushma_Ganapuram_Resume.pdf" download>Download résumé</a>
+    <button type="button" id="resume-mode" aria-pressed="false">R&eacute;sum&eacute;</button>
+    <a href="Sushma_Ganapuram_Resume.pdf" download>Download PDF</a>
     <a href="#contact" id="contact-link">Contact</a>
   </div>
 </nav><main><header class="realm" id="map">
   <div class="realm-map" id="realm-map">
-    <img class="realm-art" src="portfolio-map.webp" alt="" fetchpriority="high">
+    <img class="realm-art" src="campus.webp" alt="" fetchpriority="high">
+    <div class="campus-intro">
+      <h1>Building reliable<br>AI systems</h1>
+      <p>AI Engineer at Strategy</p>
+    </div>
     <div class="landmarks" aria-label="Explore the portfolio">
-      <a class="landmark shrine" href="#skills"><span class="landmark-sign"><strong>Skill Shrine</strong><span>Technical toolkit</span></span></a>
-      <a class="landmark tower" href="#experience"><span class="landmark-sign"><strong>Experience Tower</strong><span>Work history</span></span></a>
-      <a class="landmark library" href="#writing"><span class="landmark-sign"><strong>The Library</strong><span>Writing</span></span></a>
-      <a class="landmark workshop" href="#work"><span class="landmark-sign"><strong>Project Workshop</strong><span>Selected projects</span></span></a>
-      <a class="landmark fountain" href="#lab"><span class="landmark-sign"><strong>Graph Plaza</strong><span>Retrieval lab</span></span></a>
-      <a class="landmark academy" href="#education"><span class="landmark-sign"><strong>Scholar's Academy</strong><span>Education &amp; awards</span></span></a>
+      <a class="landmark shrine" href="#skills"><span class="landmark-sign"><strong>Skills</strong></span></a>
+      <a class="landmark tower" href="#experience"><span class="landmark-sign"><strong>Experience</strong></span></a>
+      <a class="landmark library" href="#writing"><span class="landmark-sign"><strong>Publications</strong></span></a>
+      <a class="landmark workshop" href="#work"><span class="landmark-sign"><strong>Projects</strong></span></a>
+      <a class="landmark fountain" href="#lab"><span class="landmark-sign"><strong>Graph Lab</strong></span></a>
+      <a class="landmark academy" href="#education"><span class="landmark-sign"><strong>Education</strong></span></a>
     </div>
-    <a class="map-character" href="#about" aria-label="About Sushma">
-      <img src="map-character.png" width="16" height="24" alt="">
-      <span>Sushma</span>
-    </a>
-  </div>
-  <div class="map-tools" hidden>
-    <div class="guide-copy"><strong>Sushma</strong><p id="map-instructions">Welcome to my world. Tap a landmark or move with WASD or the arrow keys.</p>
-      <span id="map-progress" role="status">0 of 6 visited</span></div>
-    <div class="map-pad" role="group" aria-label="Movement controls">
-      <button data-direction="arrowleft" aria-label="Move left">&larr;</button>
-      <button data-direction="arrowup" aria-label="Move up">&uarr;</button>
-      <button data-direction="arrowdown" aria-label="Move down">&darr;</button>
-      <button data-direction="arrowright" aria-label="Move right">&rarr;</button>
+    <div class="map-character">
+      <a class="robot-about" href="#about" aria-label="About Sushma">
+        <img src="starship-robot.webp" alt="">
+      </a>
+      <button class="building-entry" type="button" aria-keyshortcuts="Enter" hidden></button>
     </div>
-    <button type="button" id="map-enter" disabled>Enter</button>
-    <button type="button" id="map-reset">Reset map</button>
   </div>
+  <details class="map-tools" hidden>
+    <summary>Map controls</summary>
+    <div class="map-control-panel">
+      <div class="guide-copy"><p id="map-instructions">Move the robot with WASD or the arrow keys. At a building, click its entry button or press Enter.</p>
+        <span id="map-progress" role="status">0 of 6 visited</span></div>
+      <div class="map-pad" role="group" aria-label="Movement controls">
+        <button data-direction="arrowleft" aria-label="Move left">&larr;</button>
+        <button data-direction="arrowup" aria-label="Move up">&uarr;</button>
+        <button data-direction="arrowdown" aria-label="Move down">&darr;</button>
+        <button data-direction="arrowright" aria-label="Move right">&rarr;</button>
+      </div>
+      <button type="button" id="map-enter" disabled>Enter</button>
+      <button type="button" id="map-reset">Reset map</button>
+    </div>
+  </details>
 </header>
   <dialog class="landmark-preview" id="landmark-preview" aria-labelledby="preview-title">
     <form method="dialog">
@@ -40,8 +49,6 @@
     </form>
     <h2 id="preview-title"></h2>
     <aside class="preview-atlas">
-      <div class="preview-art" aria-hidden="true"></div>
-      <div class="atlas-location"></div>
       <nav class="atlas-nav" aria-label="Explore portfolio sections"></nav>
     </aside>
     <div id="preview-content"></div>

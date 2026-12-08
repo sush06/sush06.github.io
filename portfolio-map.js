@@ -1,18 +1,19 @@
 const stage = document.getElementById('realm-map');
 const character = stage.querySelector('.map-character');
+const buildingEntry = character.querySelector('.building-entry');
 const landmarks = [...stage.querySelectorAll('.landmark')];
 const preview = document.getElementById('landmark-preview');
 const progress = document.getElementById('map-progress');
 const enter = document.getElementById('map-enter');
 const guide = document.getElementById('map-instructions');
 const welcome = guide.textContent;
-const entrance = { x: 50, y: 73 };
+const entrance = { x: 47, y: 62 };
 const position = { ...entrance };
 const visited = new Set();
 const resume = document.getElementById('resume-content');
 const resumeMode = document.getElementById('resume-mode');
 const previewContent = document.getElementById('preview-content');
-const chapters = { experience: 'Experience', skills: 'Skills', work: 'Projects', writing: 'Writing', education: 'Education', lab: 'Retrieval lab' };
+const chapters = { experience: 'Experience', skills: 'Skills', work: 'Projects', writing: 'Publications', education: 'Education', lab: 'Graph Lab' };
 const chapterNav = preview.querySelector('.atlas-nav');
 for (const [id, name] of Object.entries(chapters)) {
   const button = document.createElement('button');
@@ -52,6 +53,7 @@ function move(x, y) {
   position.y = Math.max(22, Math.min(93, y));
   character.style.setProperty('--player-x', position.x + '%');
   character.style.setProperty('--player-y', position.y + '%');
+  character.dataset.edge = position.x < 25 ? 'left' : position.x > 75 ? 'right' : '';
 
   let closest;
   let distance = 12;
@@ -67,6 +69,8 @@ function move(x, y) {
     nearby?.classList.remove('is-nearby');
     closest?.classList.add('is-nearby');
     nearby = closest;
+    buildingEntry.hidden = !nearby;
+    if (nearby) buildingEntry.textContent = 'Enter ' + label(nearby);
   }
   updateProgress();
 }
@@ -81,9 +85,13 @@ function updateProgress() {
 
 document.querySelector('.map-pad').addEventListener('click', (event) => {
   const direction = directions[event.target.closest('button')?.dataset.direction];
-  if (direction) move(position.x + direction[0], position.y + direction[1]);
+  if (!direction) return;
+  if (event.detail) stage.focus({ preventScroll: true });
+  move(position.x + direction[0], position.y + direction[1]);
 });
-enter.addEventListener('click', () => { if (nearby) visit(nearby); });
+for (const button of [enter, buildingEntry]) {
+  button.addEventListener('click', () => { if (nearby) visit(nearby); });
+}
 
 function visit(landmark) {
   const section = landmark.hash.slice(1);
@@ -91,7 +99,6 @@ function visit(landmark) {
   visited.add(landmark);
   landmark.classList.add('is-visited');
   move(door.x, door.y);
-  updateProgress();
 
   openSection(section, label(landmark), landmark);
 }
@@ -106,13 +113,9 @@ function openSection(id, title, landmark) {
   document.getElementById('preview-title').textContent = landmark ? chapters[id] : title;
   preview.classList.toggle('has-landmark', Boolean(landmark));
   if (landmark) {
-    preview.querySelector('.atlas-location').textContent = title;
     for (const button of chapterNav.children) {
       button.setAttribute('aria-current', String(button.dataset.section === id));
     }
-    const door = destination(landmark);
-    preview.style.setProperty('--art-x', door.x + '%');
-    preview.style.setProperty('--art-y', (door.y - 23) + '%');
   }
   if (!preview.open) preview.showModal();
 }
@@ -131,7 +134,7 @@ for (const landmark of landmarks) {
 }
 
 stage.addEventListener('click', (event) => {
-  if (event.target.closest('a')) return;
+  if (event.target.closest('a, button')) return;
   const rect = stage.getBoundingClientRect();
   stage.focus({ preventScroll: true });
   move((event.clientX - rect.left) / rect.width * 100, (event.clientY - rect.top) / rect.height * 100);
@@ -153,7 +156,7 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-for (const [link, title] of [[character, 'About Sushma'], [document.getElementById('contact-link'), 'Contact']]) {
+for (const [link, title] of [[character.querySelector('.robot-about'), 'About Sushma'], [document.getElementById('contact-link'), 'Contact']]) {
   link.addEventListener('click', (event) => {
     event.preventDefault();
     openSection(link.hash.slice(1), title);
@@ -164,7 +167,7 @@ resumeMode.addEventListener('click', () => {
   resume.hidden = !resume.hidden;
   document.getElementById('map').hidden = !resume.hidden;
   resumeMode.setAttribute('aria-pressed', String(!resume.hidden));
-  resumeMode.textContent = resume.hidden ? 'Resume mode' : 'Back to map';
+  resumeMode.textContent = resume.hidden ? 'Résumé' : 'Back to campus';
 });
 
 document.querySelector('.realm-brand').addEventListener('click', (event) => {
@@ -199,6 +202,6 @@ document.getElementById('map-reset').addEventListener('click', () => {
 stage.tabIndex = 0;
 stage.setAttribute('role', 'region');
 stage.setAttribute('aria-label', 'Interactive portfolio map');
-stage.setAttribute('aria-describedby', 'map-instructions');
+stage.setAttribute('aria-description', welcome);
 document.querySelector('.map-tools').hidden = false;
 move(entrance.x, entrance.y);
