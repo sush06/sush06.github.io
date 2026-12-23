@@ -518,7 +518,7 @@ h4 { margin: 0.9rem 0 0.3rem; color: var(--green); font-size: 0.95rem; letter-sp
 }
 .wins li {
   display: grid;
-  grid-template-columns: 5rem minmax(0, 1fr);
+  grid-template-columns: 5.6rem minmax(0, 1fr);
   gap: 1.1rem;
   padding: 1.25rem 0;
   border-top: 1px solid #ffffff12;
