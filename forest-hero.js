@@ -16,9 +16,9 @@
 
   // Far to near. k = how much the layer lags when the page scrolls (depth cue).
   const LAYERS = [
-    { n: 16, scale: 0.34, color: [36, 76, 68], base: 0.62, par: 0.012, depth: 8, k: 0.45 },
-    { n: 12, scale: 0.46, color: [24, 55, 49], base: 0.71, par: 0.022, depth: 8, k: 0.32 },
-    { n: 9, scale: 0.62, color: [14, 36, 32], base: 0.81, par: 0.038, depth: 9, k: 0.18 },
+    { n: 16, scale: 0.34, color: [40, 82, 78], base: 0.62, par: 0.012, depth: 8, k: 0.45 },
+    { n: 12, scale: 0.46, color: [26, 58, 54], base: 0.71, par: 0.022, depth: 8, k: 0.32 },
+    { n: 9, scale: 0.62, color: [15, 38, 34], base: 0.81, par: 0.038, depth: 9, k: 0.18 },
     { n: 9, scale: 0.9, color: [7, 20, 17], base: 0.88, par: 0.06, depth: 9, k: 0 },
     { n: 2, scale: 0.95, color: [2, 8, 6], base: 1.03, par: 0.1, depth: 10, k: 0, frame: true },
   ];
@@ -27,7 +27,17 @@
   let sky, rays = [], fog, vignette, glowSprite, cyanSprite;
   let layers = [], flies = [], motes = [], leaves = [], shrooms = [], grass = [];
   const mouse = { x: 0.5, tx: 0.5, px: -1e4, py: -1e4 };
-  let running = false, onScreen = true, raf = 0, last = 0, t = 0;
+  let running = false, onScreen = true, raf = 0, last = 0, t = 0, destroyed = false;
+
+  // Lets the 3D scene take over and stop this one.
+  window.forest2d = {
+    destroy() {
+      destroyed = true;
+      running = false;
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+    },
+  };
 
   function rng(seed) {
     return () => {
@@ -151,16 +161,17 @@
   function buildSky() {
     const [cv, c] = makeCanvas(W, H, dpr);
     const g = c.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#12332f');
+    // Blue hour: midnight teal above, deep emerald below.
+    g.addColorStop(0, '#12312f');
     g.addColorStop(0.5, '#0b221d');
-    g.addColorStop(1, '#07110c');
+    g.addColorStop(1, '#060d0a');
     c.fillStyle = g;
     c.fillRect(0, 0, W, H);
     const lx = W * LIGHT.x, ly = H * LIGHT.y, R = Math.max(W, H) * 0.75;
     const glow = c.createRadialGradient(lx, ly, 0, lx, ly, R);
-    glow.addColorStop(0, 'rgba(255,236,180,0.95)');
-    glow.addColorStop(0.18, 'rgba(240,210,140,0.42)');
-    glow.addColorStop(0.5, 'rgba(140,190,150,0.12)');
+    glow.addColorStop(0, 'rgba(255,226,165,0.9)');
+    glow.addColorStop(0.18, 'rgba(236,196,120,0.4)');
+    glow.addColorStop(0.5, 'rgba(90,150,140,0.12)');
     glow.addColorStop(1, 'rgba(0,0,0,0)');
     c.fillStyle = glow;
     c.fillRect(0, 0, W, H);
@@ -204,8 +215,8 @@
       const x = r() * fw, y = fh * (0.3 + r() * 0.4), rad = fh * (0.25 + r() * 0.35);
       for (const dx of [-fw, 0, fw]) {
         const g = c.createRadialGradient(x + dx, y, 0, x + dx, y, rad);
-        g.addColorStop(0, 'rgba(170,210,195,0.04)');
-        g.addColorStop(1, 'rgba(170,210,195,0)');
+        g.addColorStop(0, 'rgba(70,118,114,0.05)');
+        g.addColorStop(1, 'rgba(70,118,114,0)');
         c.fillStyle = g;
         c.fillRect(x + dx - rad, y - rad, rad * 2, rad * 2);
       }
@@ -216,13 +227,13 @@
   function buildVignette() {
     const [cv, c] = makeCanvas(W, H, Math.min(dpr, 1));
     if (small) {
-      c.fillStyle = 'rgba(4,10,8,0.42)';
+      c.fillStyle = 'rgba(3,9,8,0.5)';
       c.fillRect(0, 0, W, H);
     } else {
-      const left = c.createLinearGradient(0, 0, W * 0.62, 0);
-      left.addColorStop(0, 'rgba(4,10,8,0.62)');
-      left.addColorStop(0.5, 'rgba(4,10,8,0.28)');
-      left.addColorStop(1, 'rgba(4,10,8,0)');
+      const left = c.createLinearGradient(0, 0, W * 0.8, 0);
+      left.addColorStop(0, 'rgba(3,9,8,0.9)');
+      left.addColorStop(0.62, 'rgba(3,9,8,0.72)');
+      left.addColorStop(1, 'rgba(3,9,8,0)');
       c.fillStyle = left;
       c.fillRect(0, 0, W, H);
     }
@@ -232,8 +243,8 @@
     c.fillStyle = top;
     c.fillRect(0, 0, W, H * 0.2);
     const bottom = c.createLinearGradient(0, H * 0.72, 0, H);
-    bottom.addColorStop(0, 'rgba(7,17,12,0)');
-    bottom.addColorStop(1, 'rgba(7,17,12,1)');
+    bottom.addColorStop(0, 'rgba(6,13,10,0)');
+    bottom.addColorStop(1, 'rgba(6,13,10,1)');
     c.fillStyle = bottom;
     c.fillRect(0, H * 0.72, W, H * 0.28 + 1);
     return cv;
@@ -243,12 +254,14 @@
   function seedParticles() {
     const r = Math.random;
     const area = (W * H) / (1440 * 800);
-    const nFlies = Math.round((small ? 34 : 80) * Math.min(1.4, Math.max(0.5, area)));
+    const nFlies = Math.round((small ? 14 : 28) * Math.min(1.4, Math.max(0.5, area)));
     flies = Array.from({ length: nFlies }, () => ({
-      x: r() * W, y: H * (0.3 + r() * 0.62), vx: 0, vy: 0,
+      // Mostly on the scenery side, away from the text.
+      x: small ? r() * W : (r() < 0.82 ? W * (0.5 + r() * 0.5) : r() * W * 0.5),
+      y: H * (0.3 + r() * 0.62), vx: 0, vy: 0,
       a: r() * TAU, z: 0.4 + r() * 0.6, ph: r() * TAU, f: 0.7 + r() * 1.6,
     }));
-    motes = Array.from({ length: small ? 50 : 130 }, () => ({
+    motes = Array.from({ length: small ? 24 : 60 }, () => ({
       x: r() * W, y: r() * H, vx: 0.05 + r() * 0.15, vy: -0.05 + r() * 0.18,
       s: 1.5 + r() * 3, ph: r() * TAU,
     }));
@@ -286,15 +299,15 @@
     mouse.x += (mouse.tx - mouse.x) * 0.05 * dt;
     const R = Math.min(200, W * 0.2);
     for (const f of flies) {
-      f.a += (Math.random() - 0.5) * 0.3 * dt;
-      f.vx += Math.cos(f.a) * 0.02 * f.z * dt;
-      f.vy += Math.sin(f.a) * 0.015 * f.z * dt;
+      f.a += (Math.random() - 0.5) * 0.18 * dt;
+      f.vx += Math.cos(f.a) * 0.011 * f.z * dt;
+      f.vy += Math.sin(f.a) * 0.008 * f.z * dt;
       const dx = mouse.px - f.x, dy = mouse.py - f.y;
       const d = Math.hypot(dx, dy);
       if (d < R && d > 1) {
         const p = 1 - d / R; // gather and orbit around the cursor
-        f.vx += ((dx / d) * 0.045 - (dy / d) * 0.07) * p * dt;
-        f.vy += ((dy / d) * 0.045 + (dx / d) * 0.07) * p * dt;
+        f.vx += ((dx / d) * 0.02 - (dy / d) * 0.03) * p * dt;
+        f.vy += ((dy / d) * 0.02 + (dx / d) * 0.03) * p * dt;
       }
       if (f.y < H * 0.18) f.vy += 0.02 * dt;
       if (f.y > H * 0.96) f.vy -= 0.03 * dt;
@@ -333,7 +346,7 @@
 
     const drawLayer = (i) => {
       const ly = layers[i];
-      const ox = -ly.pad - mx * ly.L.par * W * 0.9;
+      const ox = -ly.pad - mx * ly.L.par * W * 0.5;
       ctx.drawImage(ly.cv, ox, scroll * ly.L.k, ly.lw, H);
       return ox;
     };
@@ -346,7 +359,7 @@
     };
 
     drawLayer(0);
-    drawFog(0.42, 6, 0.9, 0.45);
+    drawFog(0.42, 4, 0.5, 0.45);
     drawLayer(1);
 
     // God rays breathing slowly.
@@ -358,9 +371,9 @@
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
 
-    drawFog(0.56, -9, 1, 0.32);
+    drawFog(0.56, -6, 0.45, 0.32);
     drawLayer(2);
-    drawFog(0.7, 13, 0.85, 0.18);
+    drawFog(0.7, 8, 0.4, 0.18);
 
     // Pollen, brighter inside the light shaft.
     ctx.globalCompositeOperation = 'lighter';
@@ -415,8 +428,8 @@
     // Fireflies.
     ctx.globalCompositeOperation = 'lighter';
     for (const f of flies) {
-      const b = Math.pow(0.5 + 0.5 * Math.sin(t * f.f + f.ph), 3) * 0.9 + 0.1;
-      const size = 30 * f.z * (0.6 + 0.4 * b);
+      const b = Math.pow(0.5 + 0.5 * Math.sin(t * f.f * 0.5 + f.ph), 3) * 0.85 + 0.1;
+      const size = 18 * f.z * (0.6 + 0.4 * b);
       ctx.globalAlpha = b;
       ctx.drawImage(glowSprite, f.x - size / 2, f.y - size / 2, size, size);
     }
@@ -452,8 +465,8 @@
     canvas.height = Math.round(H * dpr);
 
     glowSprite = glowSprite || sprite([
-      [0, 'rgba(255,255,225,1)'], [0.12, 'rgba(235,245,160,0.75)'],
-      [0.4, 'rgba(190,225,120,0.16)'], [1, 'rgba(190,225,120,0)'],
+      [0, 'rgba(255,248,228,1)'], [0.12, 'rgba(244,220,160,0.7)'],
+      [0.4, 'rgba(244,220,160,0.14)'], [1, 'rgba(244,220,160,0)'],
     ]);
     cyanSprite = cyanSprite || sprite([
       [0, 'rgba(210,255,245,0.9)'], [0.2, 'rgba(110,240,210,0.35)'],
@@ -479,6 +492,7 @@
   }
 
   function sync() {
+    if (destroyed) return;
     const should = onScreen && !document.hidden && !reduceMotion.matches && W > 0;
     if (should && !running) {
       running = true;
@@ -508,6 +522,7 @@
   new ResizeObserver(() => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
+      if (destroyed) return;
       const r = hero.getBoundingClientRect();
       // Ignore small height jitter from mobile browser toolbars.
       if (Math.round(r.width) === lastW && Math.abs(r.height - lastH) < 90) return;

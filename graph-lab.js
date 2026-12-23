@@ -72,12 +72,12 @@ function draw(paths = null, seeds = []) {
     const x = by(a);
     const y = by(b);
     const on = paths && (paths.get(a)?.at(-2) === b || paths.get(b)?.at(-2) === a);
-    svgEl("line", { x1: x.x, y1: x.y, x2: y.x, y2: y.y, stroke: on ? "#d4b36a" : "#3d5346", "stroke-width": on ? 2.5 : 1, opacity: paths && !on ? 0.25 : 1 }, g);
+    svgEl("line", { x1: x.x, y1: x.y, x2: y.x, y2: y.y, stroke: on ? "#d8b875" : "#3d5346", "stroke-width": on ? 2.5 : 1, opacity: paths && !on ? 0.25 : 1 }, g);
   }
   for (const n of N) {
     const p = svgEl("g", { class: "node", tabindex: 0, role: "button", "aria-label": n.name, opacity: !paths || paths.has(n.id) ? 1 : 0.2 }, g);
     svgEl("circle", { cx: n.x, cy: n.y, r: n.id === "me" ? 23 : 15, fill: "#102018", stroke: n.color, "stroke-width": seeds.includes(n.id) ? 4 : 2 }, p);
-    const t = svgEl("text", { x: n.x, y: n.y + 36, fill: "#f3efe4", "text-anchor": "middle", "font-size": 14 }, p);
+    const t = svgEl("text", { x: n.x, y: n.y + 36, fill: "#f5f1e6", "text-anchor": "middle", "font-size": 14 }, p);
     t.textContent = n.name;
     p.onclick = () => run([n.id]);
     p.onkeydown = (e) => {

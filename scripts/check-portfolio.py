@@ -24,7 +24,7 @@ def main() -> None:
 
     required_html = [
         "Sushma Ganapuram",
-        "Building reliable AI systems",
+        "Building reliable AI systems.",
         'id="about"',
         'id="experience"',
         'id="work"',
@@ -33,9 +33,8 @@ def main() -> None:
         'id="writing"',
         'id="education"',
         'id="contact"',
-        "View work",
-        "Download",
-        "58%",
+        "Explore my work",
+                "58%",
         "910 ms",
         "385 ms",
         "80%",
@@ -50,6 +49,7 @@ def main() -> None:
         "portfolio.css",
         "graph-lab.js",
         "forest-hero.js",
+        "forest-3d.js",
         'id="forest"',
     ]
     for token in required_html:
@@ -64,7 +64,7 @@ def main() -> None:
     if not portrait_path.exists():
         fail("portrait.jpg is missing")
 
-    required_css = ["#07110c", "#d4b36a", "prefers-reduced-motion"]
+    required_css = ["#060d0a", "#d8b875", "prefers-reduced-motion"]
     for token in required_css:
         if token not in css:
             fail(f"portfolio.css is missing {token}")
