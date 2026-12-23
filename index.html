@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="portfolio.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,164 +29,201 @@
 
   <main id="main">
     <section class="hero" id="hero">
-      <p class="eyebrow">AI Engineer at Strategy</p>
-      <h1>Sushma Ganapuram</h1>
-      <p class="one-liner">Building reliable AI systems</p>
-      <p class="hero-copy">I build production LLM agents, enterprise retrieval and recommendation systems at Strategy (formerly MicroStrategy). I live in Fairfax, Virginia.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#work">View work</a>
-        <a class="btn btn-secondary" href="Sushma_Ganapuram_Resume.pdf" download>Download résumé</a>
-        <a class="btn btn-ghost" href="#contact">Contact</a>
+      <canvas id="forest" class="forest" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <p class="eyebrow">AI Engineer at Strategy</p>
+        <h1>Sushma Ganapuram</h1>
+        <p class="one-liner">Building reliable AI systems</p>
+        <p class="hero-copy">I build production LLM agents, enterprise retrieval and recommendation systems at Strategy (formerly MicroStrategy). I live in Fairfax, Virginia.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">View work</a>
+          <a class="btn btn-secondary" href="Sushma_Ganapuram_Resume.pdf" download>Download résumé</a>
+          <a class="btn btn-ghost" href="#contact">Contact</a>
+        </div>
       </div>
     </section>
 
-    <section class="proof" aria-label="Selected results">
-      <article>
-        <strong>58%</strong>
-        <p>lower memory latency, 910 ms to 385 ms</p>
-      </article>
-      <article>
-        <strong>80%</strong>
-        <p>lower cache-hit latency, about 200 ms to 40 ms</p>
-      </article>
-      <article>
-        <strong>100%</strong>
-        <p>Vault-MCP hybrid Recall@3 on 29 labeled queries</p>
-      </article>
-      <article>
-        <strong>1st</strong>
-        <p>PatriotHacks 2024, MetroStar Track</p>
-      </article>
+    <section class="proof" id="highlights" aria-label="Selected results">
+      <div class="stat reveal">
+        <span class="stat-num" data-count="58" data-suffix="%">58%</span>
+        <p>lower agent-memory latency</p>
+        <small>910 ms → 385 ms</small>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-num" data-count="80" data-suffix="%">80%</span>
+        <p>lower cache-hit latency</p>
+        <small>about 200 ms → 40 ms</small>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-num" data-count="100" data-suffix="%">100%</span>
+        <p>Vault-MCP hybrid Recall@3</p>
+        <small>29 labeled queries</small>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-num" data-count="1" data-suffix="st">1st</span>
+        <p>PatriotHacks 2024</p>
+        <small>MetroStar Track</small>
+      </div>
     </section>
 
     <section id="about" class="section about">
-      <p class="tag">About</p>
-      <h2>Production systems, carefully measured.</h2>
       <div class="about-grid">
-        <img class="portrait" src="portrait.jpg" alt="Portrait of Sushma Ganapuram" width="280" height="280">
-        <div>
-          <p>I build production LLM agents, enterprise retrieval and recommendation systems at Strategy (formerly MicroStrategy). I live in Fairfax, Virginia.</p>
+        <figure class="arch reveal">
+          <img src="portrait.jpg" alt="Portrait of Sushma Ganapuram" width="320" height="320">
+          <span class="arch-mote" aria-hidden="true"></span>
+          <span class="arch-mote" aria-hidden="true"></span>
+          <span class="arch-mote" aria-hidden="true"></span>
+        </figure>
+        <div class="about-copy">
+          <p class="tag reveal">About</p>
+          <h2 class="reveal">Production systems, carefully measured.</h2>
+          <p class="lead reveal">I build production LLM agents, enterprise retrieval and recommendation systems at Strategy (formerly MicroStrategy). I live in Fairfax, Virginia.</p>
+          <ul class="facts">
+            <li class="fact reveal"><span>Now</span>AI Engineer at Strategy</li>
+            <li class="fact reveal"><span>Focus</span>LLM agents · retrieval · evaluation</li>
+            <li class="fact reveal"><span>Based in</span>Fairfax, Virginia</li>
+          </ul>
         </div>
       </div>
     </section>
 
     <section id="experience" class="section">
-      <p class="tag">Experience</p>
-      <h2>Work, in practice.</h2>
-      <div class="timeline">
-        <article class="role">
-          <div class="rolehead">
-            <div>
-              <h3>AI Engineer</h3>
-              <p>Strategy (formerly MicroStrategy) · Tysons, VA</p>
-            </div>
-            <small>Jun 2025 – Present</small>
-          </div>
-          <p>Building capabilities for a production ReAct / LangGraph multi-agent conversational AI platform.</p>
-          <div class="workgrid">
-            <div>
-              <h4>Agent memory</h4>
-              <p>Cut per-turn memory latency 58%, from 910 ms to 385 ms, in a ClickHouse-backed system. Moved summarization off the request path and parallelized entity extraction and vector search. Added source-aware retrieval and cross-session preferences.</p>
-            </div>
-            <div>
-              <h4>Response caching</h4>
-              <p>Cut cache-hit latency 80%, from about 200 ms to 40 ms, and resolved 10 production defects with Redis response reuse, semantic matching and SQL validation.</p>
-            </div>
-            <div>
-              <h4>Enterprise MCP</h4>
-              <p>Owned 10+ customer escalations involving OAuth 2.0/PKCE, authorization, model discovery and query execution. Added 16 structured error codes, request tracing, session rate limiting and tool guidance across two MCP servers.</p>
-            </div>
-            <div>
-              <h4>Dashboard recommendations</h4>
-              <p>Built three recommenders using multi-signal ranking, session embeddings with co-view rules, and TF-IDF definition matching. Across 62K interactions over 180 days, generated top-10 recommendations for about 1,500 users and 150 dashboards. Offline Recall@10 improved about 19% over popularity baselines, with support for cold-start users and unused dashboards.</p>
-            </div>
-            <div>
-              <h4>Analytics agents</h4>
-              <p>Parallelized tool calls with Python asyncio, built a chart-generation tool with input validation, and deduplicated unstructured tool results.</p>
-            </div>
-            <div>
-              <h4>GraphRAG debugger</h4>
-              <p>Extended multi-hop retrieval across metadata, concepts and policies. Added an interactive trace showing how each query traversed the graph.</p>
-            </div>
-            <div>
-              <h4>Prompt migration</h4>
-              <p>Raised capacity from 50 to 500 prompts per request through parallel batching and deduplication. Added validation to preserve terms and placeholders during model upgrades.</p>
-            </div>
-            <div>
-              <h4>Mosaic evaluation</h4>
-              <p>Benchmarked Strategy Mosaic on 17 insurance analytics questions across 28 tables. Mosaic answered 17/17 correctly versus 15/17 for direct text-to-SQL, with 37% lower estimated per-query LLM cost.</p>
-            </div>
-          </div>
-          <p class="stack">Python · FastAPI · LangGraph · MCP · Redis · SQL</p>
+      <p class="tag reveal">Experience</p>
+      <h2 class="reveal">The trail so far.</h2>
+      <div class="trail" id="trail">
+        <span class="trail-light" aria-hidden="true"></span>
+
+        <article class="stop stop-major reveal">
+          <span class="stone" aria-hidden="true"></span>
+          <header class="stop-head">
+            <p class="when">Jun 2025 – Present</p>
+            <h3>AI Engineer</h3>
+            <p class="where">Strategy (formerly MicroStrategy) · Tysons, VA</p>
+          </header>
+          <p class="stop-lead">Building capabilities for a production ReAct / LangGraph multi-agent conversational AI platform.</p>
+          <ul class="wins">
+            <li><b>58%</b><div><h4>Agent memory</h4><p>Cut per-turn memory latency 58%, from 910 ms to 385 ms, in a ClickHouse-backed system. Moved summarization off the request path and parallelized entity extraction and vector search. Added source-aware retrieval and cross-session preferences.</p></div></li>
+            <li><b>80%</b><div><h4>Response caching</h4><p>Cut cache-hit latency 80%, from about 200 ms to 40 ms, and resolved 10 production defects with Redis response reuse, semantic matching and SQL validation.</p></div></li>
+            <li><b>10+</b><div><h4>Enterprise MCP</h4><p>Owned 10+ customer escalations involving OAuth 2.0/PKCE, authorization, model discovery and query execution. Added 16 structured error codes, request tracing, session rate limiting and tool guidance across two MCP servers.</p></div></li>
+            <li><b>+19%</b><div><h4>Dashboard recommendations</h4><p>Built three recommenders using multi-signal ranking, session embeddings with co-view rules, and TF-IDF definition matching. Across 62K interactions over 180 days, generated top-10 recommendations for about 1,500 users and 150 dashboards. Offline Recall@10 improved about 19% over popularity baselines, with support for cold-start users and unused dashboards.</p></div></li>
+            <li><b>10×</b><div><h4>Prompt migration</h4><p>Raised capacity from 50 to 500 prompts per request through parallel batching and deduplication. Added validation to preserve terms and placeholders during model upgrades.</p></div></li>
+            <li><b>17/17</b><div><h4>Mosaic evaluation</h4><p>Benchmarked Strategy Mosaic on 17 insurance analytics questions across 28 tables. Mosaic answered 17/17 correctly versus 15/17 for direct text-to-SQL, with 37% lower estimated per-query LLM cost.</p></div></li>
+            <li><b class="glyph" aria-hidden="true">✦</b><div><h4>Analytics agents</h4><p>Parallelized tool calls with Python asyncio, built a chart-generation tool with input validation, and deduplicated unstructured tool results.</p></div></li>
+            <li><b class="glyph" aria-hidden="true">✦</b><div><h4>GraphRAG debugger</h4><p>Extended multi-hop retrieval across metadata, concepts and policies. Added an interactive trace showing how each query traversed the graph.</p></div></li>
+          </ul>
+          <p class="stack"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>MCP</span><span>Redis</span><span>SQL</span></p>
         </article>
 
-        <article class="role" id="mytiki">
-          <div class="rolehead">
-            <div>
-              <h3>Data Analyst Intern</h3>
-              <p>MyTiki · Remote</p>
-            </div>
-            <small>Aug 2024 – Dec 2024</small>
-          </div>
+        <article class="stop reveal" id="mytiki">
+          <span class="stone" aria-hidden="true"></span>
+          <header class="stop-head">
+            <p class="when">Aug 2024 – Dec 2024</p>
+            <h3>Data Analyst Intern</h3>
+            <p class="where">MyTiki · Remote</p>
+          </header>
           <p>Consolidated over one million privacy-consent records using AWS Glue, Athena and entity resolution. Built S3 and Lambda ingestion to keep dashboard data under five minutes old.</p>
-          <p class="stack">AWS S3 · Glue · Athena · Entity Resolution</p>
+          <p class="stack"><span>AWS S3</span><span>Glue</span><span>Athena</span><span>Entity Resolution</span></p>
         </article>
 
-        <article class="role" id="gmu">
-          <div class="rolehead">
-            <div>
-              <h3>Graduate Teaching Assistant</h3>
-              <p>George Mason University · Fairfax, VA</p>
-            </div>
-            <small>Jan 2023 – Dec 2024</small>
-          </div>
+        <article class="stop reveal" id="gmu">
+          <span class="stone" aria-hidden="true"></span>
+          <header class="stop-head">
+            <p class="when">Jan 2023 – Dec 2024</p>
+            <h3>Graduate Teaching Assistant</h3>
+            <p class="where">George Mason University · Fairfax, VA</p>
+          </header>
           <p>Mentored 200+ students in statistical modeling and data analytics and designed hands-on applied-physics lab modules.</p>
         </article>
 
-        <article class="role" id="sticsoft">
-          <div class="rolehead">
-            <div>
-              <h3>Software Engineer Intern</h3>
-              <p>Sticsoft Solutions · Hyderabad, India</p>
-            </div>
-            <small>Jan 2022 – Dec 2022</small>
-          </div>
+        <article class="stop reveal" id="sticsoft">
+          <span class="stone" aria-hidden="true"></span>
+          <header class="stop-head">
+            <p class="when">Jan 2022 – Dec 2022</p>
+            <h3>Software Engineer Intern</h3>
+            <p class="where">Sticsoft Solutions · Hyderabad, India</p>
+          </header>
           <p>Reduced database retrieval time by 15% through query optimization. Built scheduling and patient and doctor management features with C#, ASP.NET, Razor and T-SQL.</p>
-          <p class="stack">C# · ASP.NET / .NET · Razor · T-SQL</p>
+          <p class="stack"><span>C#</span><span>ASP.NET / .NET</span><span>Razor</span><span>T-SQL</span></p>
         </article>
       </div>
     </section>
 
     <section id="work" class="section">
-      <p class="tag">Projects</p>
-      <h2>Things I’ve built.</h2>
-      <div class="cards project-cards" id="projects">
-        <article class="card project-card">
-          <p class="tag">Retrieval</p>
-          <h3>Vault-MCP</h3>
-          <h4>Problem</h4>
-          <p>Keyword-only and vector-only retrieval each missed labeled queries.</p>
-          <h4>What I did</h4>
-          <p>Vault-MCP combines BM25 and dense retrieval with reciprocal rank fusion. On 29 labeled queries, hybrid Recall@3 reached 100%, compared with 94.8% for keyword-only and 93.1% for vector-only retrieval. Evaluation runs in CI.</p>
-          <h4>Outcome</h4>
-          <p>Hybrid Recall@3 reached 100% on 29 labeled queries, compared with 94.8% for keyword-only and 93.1% for vector-only retrieval. Evaluation runs in CI.</p>
-          <a href="https://github.com/sush06/vault-mcp">Read source ↗</a>
+      <p class="tag reveal">Projects</p>
+      <h2 class="reveal">Clearings: things I’ve built.</h2>
+      <div class="clearings" id="projects">
+        <article class="clearing reveal">
+          <div class="orb" aria-hidden="true"><span>100%</span><small>Recall@3</small></div>
+          <div class="clearing-body">
+            <p class="kicker">Retrieval</p>
+            <h3>Vault-MCP</h3>
+            <p>Hybrid BM25 + dense retrieval with reciprocal rank fusion. Hybrid Recall@3 reached 100% on 29 labeled queries, above either method alone.</p>
+            <p class="stack"><span>BM25</span><span>Dense retrieval</span><span>RRF</span><span>MCP</span><span>CI evaluation</span></p>
+            <div class="clearing-actions">
+              <button type="button" class="btn btn-primary" data-open="case-vault">Open case study</button>
+              <a class="btn btn-ghost" href="https://github.com/sush06/vault-mcp">Source ↗</a>
+            </div>
+          </div>
         </article>
-        <article class="card project-card">
-          <p class="tag">Planning</p>
-          <h3>PolyQuery</h3>
-          <h4>Problem</h4>
-          <p>A local LLM planner needed stronger typed plans across SQL, graph, and statistical backends.</p>
-          <h4>What I did</h4>
-          <p>Fine-tuned Qwen3-4B with QLoRA for PolyQuery. Strict planning accuracy rose from 45% to 66.25% and dependency-binding accuracy from 10% to 80% versus the base model. Typed execution DAGs span SQL, graph and statistical backends with deterministic validation, authorization and read-only execution. Verified with 700 regression tests.</p>
-          <h4>Outcome</h4>
-          <p>Strict planning accuracy rose from 45% to 66.25% and dependency-binding accuracy from 10% to 80% versus the base model. Verified with 700 regression tests.</p>
-          <a href="https://medium.com/@sushr06/building-polyquery-what-a-local-llm-planner-got-right-and-wrong-8beb2c862899">Read source ↗</a>
+
+        <article class="clearing clearing-flip reveal">
+          <div class="orb orb-violet" aria-hidden="true"><span>80%</span><small>dependency binding</small></div>
+          <div class="clearing-body">
+            <p class="kicker">Planning</p>
+            <h3>PolyQuery</h3>
+            <p>A local LLM planner fine-tuned with QLoRA to emit typed execution DAGs across SQL, graph and statistical backends. Dependency-binding accuracy rose from 10% to 80%.</p>
+            <p class="stack"><span>Qwen3-4B</span><span>QLoRA</span><span>Typed DAGs</span><span>700 regression tests</span></p>
+            <div class="clearing-actions">
+              <button type="button" class="btn btn-primary" data-open="case-poly">Open case study</button>
+              <a class="btn btn-ghost" href="https://medium.com/@sushr06/building-polyquery-what-a-local-llm-planner-got-right-and-wrong-8beb2c862899">Write-up ↗</a>
+            </div>
+          </div>
         </article>
       </div>
+
+      <dialog class="case" id="case-vault" aria-labelledby="case-vault-title">
+        <form method="dialog"><button class="case-close" aria-label="Close case study">×</button></form>
+        <p class="kicker">Case study · Retrieval</p>
+        <h3 id="case-vault-title">Vault-MCP</h3>
+        <ol class="case-steps">
+          <li><h4>Problem</h4><p>Keyword-only and vector-only retrieval each missed labeled queries.</p></li>
+          <li><h4>What I did</h4><p>Combined BM25 and dense retrieval with reciprocal rank fusion, and made the evaluation run in CI so regressions show up on every change.</p></li>
+          <li><h4>Outcome</h4><p>Hybrid Recall@3 reached 100% on 29 labeled queries, compared with 94.8% for keyword-only and 93.1% for vector-only retrieval.</p></li>
+        </ol>
+        <table class="bars" aria-label="Recall@3 on 29 labeled queries">
+          <caption>Recall@3 on 29 labeled queries</caption>
+          <tbody>
+            <tr><th scope="row">Keyword-only (BM25)</th><td><span class="pair"><span class="bar base" style="--v:94.8"></span><span class="val">94.8%</span></span></td></tr>
+            <tr><th scope="row">Vector-only</th><td><span class="pair"><span class="bar base" style="--v:93.1"></span><span class="val">93.1%</span></span></td></tr>
+            <tr><th scope="row">Hybrid (RRF)</th><td><span class="pair"><span class="bar hi" style="--v:100"></span><span class="val">100%</span></span></td></tr>
+          </tbody>
+        </table>
+        <a class="btn btn-primary" href="https://github.com/sush06/vault-mcp">Read source ↗</a>
+      </dialog>
+
+      <dialog class="case" id="case-poly" aria-labelledby="case-poly-title">
+        <form method="dialog"><button class="case-close" aria-label="Close case study">×</button></form>
+        <p class="kicker">Case study · Planning</p>
+        <h3 id="case-poly-title">PolyQuery</h3>
+        <ol class="case-steps">
+          <li><h4>Problem</h4><p>A local LLM planner needed stronger typed plans across SQL, graph, and statistical backends.</p></li>
+          <li><h4>What I did</h4><p>Fine-tuned Qwen3-4B with QLoRA. Plans compile to typed execution DAGs with deterministic validation, authorization and read-only execution, verified with 700 regression tests.</p></li>
+          <li><h4>Outcome</h4><p>Strict planning accuracy rose from 45% to 66.25% and dependency-binding accuracy from 10% to 80% versus the base model.</p></li>
+        </ol>
+        <table class="bars" aria-label="PolyQuery accuracy, base model versus fine-tuned">
+          <caption>Accuracy, base model vs. fine-tuned
+            <span class="legend"><i class="sw base"></i>Base model <i class="sw hi"></i>Fine-tuned</span>
+          </caption>
+          <tbody>
+            <tr><th scope="row">Strict planning</th><td><span class="pair"><span class="bar base" style="--v:45"></span><span class="val">45%</span></span><span class="pair"><span class="bar hi" style="--v:66.25"></span><span class="val">66.25%</span></span></td></tr>
+            <tr><th scope="row">Dependency binding</th><td><span class="pair"><span class="bar base" style="--v:10"></span><span class="val">10%</span></span><span class="pair"><span class="bar hi" style="--v:80"></span><span class="val">80%</span></span></td></tr>
+          </tbody>
+        </table>
+        <a class="btn btn-primary" href="https://medium.com/@sushr06/building-polyquery-what-a-local-llm-planner-got-right-and-wrong-8beb2c862899">Read source ↗</a>
+      </dialog>
     </section>
 
-    <section id="lab" class="section">
+    <section id="lab" class="section reveal">
       <p class="tag">Graph Lab</p>
       <h2>Follow a thread.</h2>
       <p>Search my work or select a node. Compare lexical search with graph expansion and inspect the evidence and traversal paths.</p>
@@ -229,75 +267,118 @@
     </section>
 
     <section id="skills" class="section">
-      <p class="tag">Skills</p>
-      <h2>Tools I build with.</h2>
-      <div class="cards">
-        <article class="card">
-          <h3>Languages &amp; backend</h3>
-          <p>Python, SQL, Java, TypeScript, C#, FastAPI, REST APIs, asyncio and OAuth 2.0/PKCE</p>
-        </article>
-        <article class="card">
-          <h3>AI &amp; retrieval</h3>
-          <p>MCP, LangGraph, ReAct, ReWOO, QLoRA, PyTorch, LLM evaluation and hybrid retrieval</p>
-        </article>
-        <article class="card">
-          <h3>Data &amp; infrastructure</h3>
-          <p>ClickHouse, Redis, PostgreSQL, SQLite FTS5, AWS (S3, Glue, Athena, Lambda), Docker and CI/CD</p>
-        </article>
+      <p class="tag reveal">Skills</p>
+      <h2 class="reveal">Lights in the canopy.</h2>
+      <div class="canopy">
+        <div class="grove reveal">
+          <h3><span class="rune" aria-hidden="true">ᚠ</span>Languages &amp; backend</h3>
+          <ul class="orbs">
+            <li>Python</li><li>SQL</li><li>Java</li><li>TypeScript</li><li>C#</li><li>FastAPI</li><li>REST APIs</li><li>asyncio</li><li>OAuth 2.0/PKCE</li>
+          </ul>
+        </div>
+        <div class="grove grove-gold reveal">
+          <h3><span class="rune" aria-hidden="true">ᛟ</span>AI &amp; retrieval</h3>
+          <ul class="orbs">
+            <li>MCP</li><li>LangGraph</li><li>ReAct</li><li>ReWOO</li><li>QLoRA</li><li>PyTorch</li><li>LLM evaluation</li><li>Hybrid retrieval</li>
+          </ul>
+        </div>
+        <div class="grove grove-violet reveal">
+          <h3><span class="rune" aria-hidden="true">ᛉ</span>Data &amp; infrastructure</h3>
+          <ul class="orbs">
+            <li>ClickHouse</li><li>Redis</li><li>PostgreSQL</li><li>SQLite FTS5</li><li>AWS S3</li><li>Glue</li><li>Athena</li><li>Lambda</li><li>Docker</li><li>CI/CD</li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <section id="writing" class="section">
-      <p class="tag">Writing</p>
-      <h2>Notes from the field.</h2>
-      <div class="cards" id="articles">
-        <article class="card">
-          <h3>AI harnesses and model capabilities</h3>
-          <a href="https://medium.com/@sushr06/if-models-keep-getting-better-do-ai-harnesses-become-less-important-or-more-5450a71461c4">Read source ↗</a>
-        </article>
-        <article class="card">
-          <h3>Building PolyQuery: what a local planner got right and wrong</h3>
-          <a href="https://medium.com/@sushr06/building-polyquery-what-a-local-llm-planner-got-right-and-wrong-8beb2c862899">Read source ↗</a>
-        </article>
-        <article class="card">
-          <h3>More engineering notes</h3>
-          <a href="https://medium.com/@sushr06">Read source ↗</a>
-        </article>
-      </div>
+      <p class="tag reveal">Writing</p>
+      <h2 class="reveal">Notes from the field.</h2>
+      <ol class="scrolls" id="articles">
+        <li class="reveal">
+          <a href="https://medium.com/@sushr06/if-models-keep-getting-better-do-ai-harnesses-become-less-important-or-more-5450a71461c4">
+            <span class="num">01</span>
+            <span class="title">If models keep getting better, do AI harnesses become less important, or more?</span>
+            <span class="go">Read on Medium ↗</span>
+          </a>
+        </li>
+        <li class="reveal">
+          <a href="https://medium.com/@sushr06/building-polyquery-what-a-local-llm-planner-got-right-and-wrong-8beb2c862899">
+            <span class="num">02</span>
+            <span class="title">Building PolyQuery: what a local LLM planner got right and wrong</span>
+            <span class="go">Read on Medium ↗</span>
+          </a>
+        </li>
+        <li class="reveal">
+          <a href="https://medium.com/@sushr06">
+            <span class="num">03</span>
+            <span class="title">More engineering notes</span>
+            <span class="go">All posts ↗</span>
+          </a>
+        </li>
+      </ol>
     </section>
 
     <section id="education" class="section">
-      <p class="tag">Education</p>
-      <h2>Education &amp; recognition.</h2>
-      <div class="cards">
-        <article class="card">
-          <h3>M.S. Data Analytics</h3>
-          <p>George Mason University, Dec 2024. GPA 3.78/4.0</p>
-        </article>
-        <article class="card">
+      <p class="tag reveal">Education</p>
+      <h2 class="reveal">Education &amp; recognition.</h2>
+      <ol class="milestones">
+        <li class="reveal">
+          <span class="stone" aria-hidden="true"></span>
+          <p class="when">Aug 2022</p>
           <h3>B.Tech Computer Science</h3>
-          <p>Keshav Memorial Institute of Technology · Aug 2022</p>
-        </article>
-        <article class="card">
+          <p>Keshav Memorial Institute of Technology</p>
+        </li>
+        <li class="reveal milestone-gold">
+          <span class="stone" aria-hidden="true"></span>
+          <p class="when">2024 · 1st place</p>
           <h3>PatriotHacks 2024</h3>
-          <p>1st place, MetroStar Track · Real-time object detection with AWS Rekognition and YOLOv5.</p>
-        </article>
-      </div>
+          <p>MetroStar Track. Real-time object detection with AWS Rekognition and YOLOv5.</p>
+        </li>
+        <li class="reveal">
+          <span class="stone" aria-hidden="true"></span>
+          <p class="when">Dec 2024 · GPA 3.78/4.0</p>
+          <h3>M.S. Data Analytics</h3>
+          <p>George Mason University</p>
+        </li>
+      </ol>
     </section>
   </main>
 
   <footer id="contact" class="site-footer">
-    <p class="tag">Contact</p>
-    <h2>Let’s talk about reliable AI systems.</h2>
-    <p>GitHub, LinkedIn, and Medium are the fastest ways to reach me. The résumé is available as a PDF.</p>
-    <div class="footer-links">
-      <a href="https://github.com/sush06">GitHub</a>
-      <a href="https://linkedin.com/in/sushr06">LinkedIn</a>
-      <a href="https://medium.com/@sushr06">Medium</a>
-      <a href="Sushma_Ganapuram_Resume.pdf" download>Download résumé</a>
+    <div class="pond-scene">
+      <div class="contact-copy">
+        <p class="tag">Contact</p>
+        <h2>Let’s talk about reliable AI systems.</h2>
+        <p>GitHub, LinkedIn, and Medium are the fastest ways to reach me. The résumé is available as a PDF.</p>
+        <div class="footer-links">
+          <a href="https://github.com/sush06">GitHub</a>
+          <a href="https://linkedin.com/in/sushr06">LinkedIn</a>
+          <a href="https://medium.com/@sushr06">Medium</a>
+          <a class="primary" href="Sushma_Ganapuram_Resume.pdf" download>Download résumé</a>
+        </div>
+      </div>
+      <div class="pond" aria-hidden="true">
+        <div class="pond-reflection">Let’s talk about reliable AI systems.</div>
+        <span class="ripple"></span><span class="ripple"></span><span class="ripple"></span>
+      </div>
+      <div class="guide-flies" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
     </div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <filter id="water" x="-5%" y="-20%" width="110%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.09" numOctaves="2" seed="3" result="noise">
+          <animate attributeName="baseFrequency" dur="14s" values="0.012 0.09;0.014 0.11;0.012 0.09" repeatCount="indefinite"/>
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </svg>
+    <p class="fine">© 2026 Sushma Ganapuram</p>
   </footer>
 
+  <script src="forest-hero.js" defer></script>
+  <script src="forest-ui.js" defer></script>
   <script src="graph-lab.js" defer></script>
 </body>
 </html>

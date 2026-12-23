@@ -49,6 +49,8 @@ def main() -> None:
         "portrait.jpg",
         "portfolio.css",
         "graph-lab.js",
+        "forest-hero.js",
+        'id="forest"',
     ]
     for token in required_html:
         if token not in html:

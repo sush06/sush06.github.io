@@ -12,7 +12,7 @@ A scrolling portfolio with experience, case studies, an interactive retrieval Gr
 - **Writing:** Technical articles and notes.
 
 ## Tech Stack
-- **Frontend / Interactive:** HTML, CSS, vanilla JavaScript, and SVG for the interactive retrieval graph.
+- **Frontend / Interactive:** HTML, CSS, vanilla JavaScript, a procedurally generated Canvas 2D forest hero (fractal trees, god rays, fog, fireflies), and SVG for the interactive retrieval graph.
 - **Hosting:** GitHub Pages
 
 ## Running Locally
